@@ -174,10 +174,17 @@ class NajvaTest extends TestCase
 
     public function testAnInstallThatHasNotMigratedTheNewColumnsStillSendsAndLogs()
     {
-        Schema::table(SmsReport::TABLE, function ($table) {
-            $table->dropIndex(['provider_message_id']);
-            $table->dropIndex(['local_id']);
-            $table->dropColumn(['provider_message_id', 'local_id', 'delivery_status', 'delivery_status_at']);
+        // The table as it was before the delivery columns existed (no dropColumn: old Laravel needs doctrine/dbal for it).
+        Schema::drop(SmsReport::TABLE);
+        Schema::create(SmsReport::TABLE, function ($table) {
+            $table->integerIncrements('id');
+            $table->string('mobile')->nullable();
+            $table->string('message', 510)->nullable();
+            $table->string('from')->nullable();
+            $table->string('number')->nullable();
+            $table->text('web_service_response')->nullable();
+            $table->boolean('success')->default(true);
+            $table->timestamps();
         });
         SmsReport::flushColumnCache();
         Http::fake(['sms.najva.com/*' => Http::response($this->accepted(['09123456789'], 77))]);
