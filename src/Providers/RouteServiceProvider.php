@@ -27,6 +27,7 @@ class RouteServiceProvider extends ServiceProvider
     public function map()
     {
         $this->mapWebRoutes();
+        $this->mapApiRoutes();
     }
 
     /**
@@ -40,5 +41,14 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware(['web'])
             ->group(__DIR__.'/../../routes/web.php');
+    }
+
+    /**
+     * Stateless routes (provider webhooks).
+     */
+    protected function mapApiRoutes()
+    {
+        Route::middleware(['api'])
+            ->group(__DIR__.'/../../routes/api.php');
     }
 }

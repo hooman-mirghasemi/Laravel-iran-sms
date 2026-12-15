@@ -50,6 +50,7 @@ This is a Laravel Package for Sms Senders Integration. This package supports `La
 - [Ghasedak](https://ghasedak.me/) : (Sms)
 - [Kavenegar](https://kavenegar.com/) : (Sms)
 - [Magfa](https://magfa.com/) : (Sms)
+- [Najva](https://najva.com/) : (Sms)
 - [Sms Online](https://smsonline.ir/) : (Sms)
 
 Note: for using each of them check config file and use the needed env in your env file
@@ -89,6 +90,30 @@ GHASEDAK_API_KEY=your_api_key
 // Your Ghasedak sender number (line number)
 
 GHASEDAK_SENDER_NUMBER=3000xxxxx
+
+### Najva
+// Use in your production .env file if you want to use Najva as default sms driver
+
+SMS_DRIVER=najva
+
+// Your Najva sms api key (panel: Developers > api key)
+
+NAJVA_API_KEY=your_api_key
+
+// Your own Najva line; plain text needs it, templates need an approved template name
+
+NAJVA_SENDER_NUMBER=3000xxxxx
+
+// Optional: secret for the delivery-report webhook. Set Najva's callback to
+// POST https://your-app/laravel/sms/najva/webhook/<this secret>. Without it the route answers 404.
+
+NAJVA_WEBHOOK_SECRET=long-random-string
+
+Najva returns a message id; it is stored in `sms_reports.provider_message_id` (run `php artisan migrate`
+once after updating) together with the optional local id you set with `->localId('your-ref')`
+(Najva never sends the same local id twice). Delivery changes from the webhook update
+`sms_reports.delivery_status` and fire `HoomanMirghasemi\Sms\Events\SmsDeliveryStatusUpdated`.
+For many recipients use `Sms::driver('najva')->sendBulk($mobiles, $text, $localIds)` (200 per request).
 
 ### Kavenegar
 // Use in your production .env file if you want to use Kavenegar as default sms driver
