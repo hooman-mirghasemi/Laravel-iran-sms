@@ -31,6 +31,9 @@ class DbLogListener
         $sendSmsReport->number = $smsDriver->getSenderNumber();
         $sendSmsReport->web_service_response = $smsDriver->getWebServiceResponce();
         $sendSmsReport->success = $smsDriver->getResult();
+        foreach (SmsReport::deliveryAttributes($smsDriver->getProviderMessageId(), $smsDriver->getLocalId()) as $column => $value) {
+            $sendSmsReport->{$column} = $value;
+        }
         $sendSmsReport->save();
     }
 }

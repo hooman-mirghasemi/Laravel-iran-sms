@@ -42,6 +42,7 @@
 - [درایور پیامک fake](#fake-sms) (هم برای پیامک و هم تماس صوتی)
 - [Avanak](https://www.avanak.ir/) (درایور تماس صوتی)
 - [Ghasedak](https://ghasedak.me/) (پیامک)
+- [Najva](https://najva.com/) (پیامک)
 - [Kavenegar](https://kavenegar.com/) (پیامک)
 - [Magfa](https://magfa.com/) (پیامک)
 - [Sms Online](https://smsonline.ir/) (پیامک)
@@ -85,6 +86,17 @@ composer update
 SMS_DRIVER=fake
 FAKE_SENDER_NUMBER=101010
 ```
+
+### درایور نجوا (Najva)
+```
+SMS_DRIVER=najva
+NAJVA_API_KEY=your_api_key
+NAJVA_SENDER_NUMBER=3000xxxxx
+# اختیاری: آدرس webhook گزارش تحویل POST /laravel/sms/najva/webhook/<secret>
+NAJVA_WEBHOOK_SECRET=long-random-string
+```
+شناسه پیام نجوا و `localId` (با `->localId('ref')`) در `sms_reports` ذخیره می‌شود؛ بعد از به‌روزرسانی یک بار `php artisan migrate` بزنید.
+برای ارسال گروهی: `Sms::driver('najva')->sendBulk($mobiles, $text, $localIds)` (۲۰۰ شماره در هر درخواست).
 
 ### درایور قاصدک (Ghasedak)
 ```

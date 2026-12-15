@@ -6,6 +6,7 @@ use HoomanMirghasemi\Sms\Drivers\FakeSmsSender;
 use HoomanMirghasemi\Sms\Drivers\Ghasedak;
 use HoomanMirghasemi\Sms\Drivers\Kavenegar;
 use HoomanMirghasemi\Sms\Drivers\Magfa;
+use HoomanMirghasemi\Sms\Drivers\Najva;
 use HoomanMirghasemi\Sms\Drivers\SmsOnline;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Manager;
@@ -54,6 +55,14 @@ class SmsManager extends Manager
     protected function createGhasedakDriver(): Ghasedak
     {
         return $this->container->make(Ghasedak::class);
+    }
+
+    /**
+     * Create an instance of the najva sms sender driver.
+     */
+    protected function createNajvaDriver(): Najva
+    {
+        return $this->container->make(Najva::class);
     }
 
     /**

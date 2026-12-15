@@ -11,28 +11,38 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4']
-        laravel: ['8', '9', '10', '11', '12']
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        laravel: ['8', '9', '10', '11', '12', '13']
         exclude:
           # Laravel 10 requires PHP >= 8.1
           - php: '8.0'
             laravel: '10'
+
+          # Laravel 11 and 12 require PHP >= 8.2
           - php: '8.0'
+            laravel: '11'
+          - php: '8.1'
             laravel: '11'
           - php: '8.0'
             laravel: '12'
-
-          # Laravel 11 requires PHP >= 8.2
-          - php: '8.1'
-            laravel: '11'
           - php: '8.1'
             laravel: '12'
 
-          # Laravel 12 requires PHP >= 8.2
+          # Laravel 13 requires PHP >= 8.3
           - php: '8.0'
-            laravel: '12'
+            laravel: '13'
           - php: '8.1'
-            laravel: '12'
+            laravel: '13'
+          - php: '8.2'
+            laravel: '13'
+
+          # PHP 8.5 is only exercised on the Laravel versions that support it
+          - php: '8.5'
+            laravel: '8'
+          - php: '8.5'
+            laravel: '9'
+          - php: '8.5'
+            laravel: '10'
 
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
@@ -44,7 +54,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, bcmath
+          extensions: dom, curl, libxml, mbstring, zip, bcmath, soap, pdo_sqlite
           tools: composer:v2
 
       - name: Install dependencies
@@ -59,6 +69,8 @@ jobs:
             composer require "orchestra/testbench:^9.0" --dev --no-update
           elif [ "${{ matrix.laravel }}" = "12" ]; then
             composer require "orchestra/testbench:^10.0" --dev --no-update
+          elif [ "${{ matrix.laravel }}" = "13" ]; then
+            composer require "orchestra/testbench:^11.0" --dev --no-update
           fi
 
           composer config audit.block-insecure false
