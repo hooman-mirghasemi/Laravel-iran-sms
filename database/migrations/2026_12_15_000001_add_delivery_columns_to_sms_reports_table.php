@@ -9,10 +9,6 @@ use Illuminate\Support\Facades\Schema;
 return new class() extends Migration {
     public function up(): void
     {
-        if (Schema::hasColumn(SmsReport::TABLE, 'provider_message_id')) {
-            return;
-        }
-
         Schema::table(SmsReport::TABLE, function (Blueprint $table) {
             $table->string('provider_message_id', 64)->nullable()->index();
             $table->string('local_id', 100)->nullable()->index();
@@ -23,10 +19,6 @@ return new class() extends Migration {
 
     public function down(): void
     {
-        if (!Schema::hasColumn(SmsReport::TABLE, 'provider_message_id')) {
-            return;
-        }
-
         Schema::table(SmsReport::TABLE, function (Blueprint $table) {
             $table->dropIndex(['provider_message_id']);
             $table->dropIndex(['local_id']);

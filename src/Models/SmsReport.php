@@ -75,7 +75,24 @@ class SmsReport extends \Illuminate\Database\Eloquent\Model
      */
     public static function hasDeliveryColumns(): bool
     {
-        return static::$hasDeliveryColumns ??= Schema::hasColumn(self::TABLE, 'provider_message_id');
+        return static::$hasDeliveryColumns ??= static::probeDeliveryColumns();
+    }
+
+    protected static function probeDeliveryColumns(): bool
+    {
+        try {
+            return Schema::hasColumn(self::TABLE, 'provider_message_id');
+        } catch (\Throwable $e) {
+            // Very old SQLite builds (< 3.26) lack pragma_table_xinfo, which hasColumn() relies on.
+            try {
+                // Raw on purpose: SQLite reads an unknown double-quoted identifier as a string, not an error.
+                static::query()->selectRaw('provider_message_id')->limit(1)->get();
+
+                return true;
+            } catch (\Throwable $e) {
+                return false;
+            }
+        }
     }
 
     /**
