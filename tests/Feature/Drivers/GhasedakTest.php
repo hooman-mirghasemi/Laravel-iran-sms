@@ -235,7 +235,9 @@ class GhasedakTest extends TestCase
         // Use reflection to set serviceActive to false
         $reflection = new \ReflectionClass($ghasedak);
         $property = $reflection->getProperty('serviceActive');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true); // no-op since 8.1, deprecated in 8.5
+        }
         $property->setValue($ghasedak, false);
 
         $balance = $ghasedak->getBalance();
@@ -253,7 +255,9 @@ class GhasedakTest extends TestCase
         // Use reflection to set serviceActive to false
         $reflection = new \ReflectionClass($ghasedak);
         $property = $reflection->getProperty('serviceActive');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true); // no-op since 8.1, deprecated in 8.5
+        }
         $property->setValue($ghasedak, false);
 
         $result = $ghasedak->to($this->mobile)
@@ -276,7 +280,9 @@ class GhasedakTest extends TestCase
         // LineNumber should be null when not provided
         $reflection = new \ReflectionClass($ghasedak);
         $property = $reflection->getProperty('lineNumber');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true); // no-op since 8.1, deprecated in 8.5
+        }
 
         $this->assertNull($property->getValue($ghasedak));
     }
@@ -288,7 +294,9 @@ class GhasedakTest extends TestCase
 
         $reflection = new \ReflectionClass($ghasedak);
         $property = $reflection->getProperty('lineNumber');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true); // no-op since 8.1, deprecated in 8.5
+        }
 
         $this->assertEquals($customLineNumber, $property->getValue($ghasedak));
     }

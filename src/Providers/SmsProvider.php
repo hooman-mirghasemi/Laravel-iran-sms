@@ -7,6 +7,7 @@ use HoomanMirghasemi\Sms\Drivers\FakeSmsSender;
 use HoomanMirghasemi\Sms\Drivers\Ghasedak;
 use HoomanMirghasemi\Sms\Drivers\Kavenegar;
 use HoomanMirghasemi\Sms\Drivers\Magfa;
+use HoomanMirghasemi\Sms\Drivers\Najva;
 use HoomanMirghasemi\Sms\Drivers\SmsOnline;
 use HoomanMirghasemi\Sms\SmsManager;
 use HoomanMirghasemi\Sms\VoiceCallManager;
@@ -64,6 +65,10 @@ class SmsProvider extends ServiceProvider
 
         $this->app->bind(Ghasedak::class, function () {
             return new Ghasedak(config('sms.drivers.ghasedak') ?? []);
+        });
+
+        $this->app->bind(Najva::class, function () {
+            return new Najva(config('sms.drivers.najva') ?? []);
         });
 
         if (class_exists(\Kavenegar\KavenegarApi::class)) {

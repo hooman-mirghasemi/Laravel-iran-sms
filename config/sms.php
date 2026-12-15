@@ -57,6 +57,14 @@ return [
             'apiKey'       => env('GHASEDAK_API_KEY'),
             'from'         => env('GHASEDAK_SENDER_NUMBER'),
         ],
+        'najva' => [
+            'base_api_url'   => env('NAJVA_BASE_API_URL', 'https://sms.najva.com/v1'),
+            'apiKey'         => env('NAJVA_API_KEY'),
+            'from'           => env('NAJVA_SENDER_NUMBER'),
+            // Najva only calls the delivery webhook when this secret is set; it becomes
+            // part of the URL: POST /laravel/sms/najva/webhook/{secret}
+            'webhook_secret' => env('NAJVA_WEBHOOK_SECRET'),
+        ],
     ],
     'dont_show_sms_list_page_condition' => env(
         'DONT_SHOW_SMS_LIST_PAGE',

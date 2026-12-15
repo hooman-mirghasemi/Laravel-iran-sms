@@ -45,6 +45,16 @@ abstract class Driver implements DriverContract
     protected ?bool $success = null;
 
     /**
+     * The provider's own id of the sent message (only drivers that receive one set it).
+     */
+    protected ?string $providerMessageId = null;
+
+    /**
+     * Caller supplied reference, used by providers that deduplicate on it.
+     */
+    protected ?string $localId = null;
+
+    /**
      * Add recipient (phone or mobile numbers).
      */
     public function to(string $recipient): self
@@ -100,6 +110,30 @@ abstract class Driver implements DriverContract
     public function getResult(): bool
     {
         return $this->success;
+    }
+
+    /**
+     * Get the provider's id of the sent message, or null when the driver has none.
+     */
+    public function getProviderMessageId(): ?string
+    {
+        return $this->providerMessageId;
+    }
+
+    /**
+     * Set a caller reference. Drivers that support it send it to the provider so a retry
+     * of the same reference is not sent twice; the others ignore it.
+     */
+    public function localId(?string $localId): self
+    {
+        $this->localId = $localId;
+
+        return $this;
+    }
+
+    public function getLocalId(): ?string
+    {
+        return $this->localId;
     }
 
     /**
