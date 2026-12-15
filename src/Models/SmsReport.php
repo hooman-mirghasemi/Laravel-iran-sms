@@ -63,6 +63,7 @@ class SmsReport extends \Illuminate\Database\Eloquent\Model
 
     protected $casts = [
         'success'            => 'boolean',
+        'delivery_status'    => 'integer',
         'delivery_status_at' => 'datetime',
     ];
 
