@@ -1,6 +1,6 @@
 {
     "name": "hooman-mirghasemi/laravel-iran-sms",
-    "keywords": ["laravel", "sms", "kavenagar", "ghasedak","notification", "iran", "voicecall", "avanak", "smsonline", "magfa", "najva", "fake-sms"],
+    "keywords": ["laravel", "sms", "kavenagar", "ghasedak","notification", "iran", "voicecall", "avanak", "smsonline", "magfa", "najva", "farazsms", "fake-sms"],
     "description": "Laravel Sms",
     "type": "library",
     "license": "MIT",

@@ -65,6 +65,12 @@ return [
             // part of the URL: POST /laravel/sms/najva/webhook/{secret}
             'webhook_secret' => env('NAJVA_WEBHOOK_SECRET'),
         ],
+        'farazsms' => [
+            'base_api_url'  => env('FARAZSMS_BASE_API_URL', 'https://api.iranpayamak.com'),
+            'apiKey'        => env('FARAZSMS_API_KEY'),
+            'from'          => env('FARAZSMS_SENDER_NUMBER'),
+            'number_format' => env('FARAZSMS_NUMBER_FORMAT', 'english'),
+        ],
     ],
     'dont_show_sms_list_page_condition' => env(
         'DONT_SHOW_SMS_LIST_PAGE',

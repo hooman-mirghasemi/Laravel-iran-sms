@@ -51,6 +51,7 @@ This is a Laravel Package for Sms Senders Integration. This package supports `La
 - [Kavenegar](https://kavenegar.com/) : (Sms)
 - [Magfa](https://magfa.com/) : (Sms)
 - [Najva](https://najva.com/) : (Sms)
+- [FarazSMS](https://docs.farazsms.com) : (Sms)
 - [Sms Online](https://smsonline.ir/) : (Sms)
 
 Note: for using each of them check config file and use the needed env in your env file
@@ -114,6 +115,41 @@ once after updating) together with the optional local id you set with `->localId
 (Najva never sends the same local id twice). Delivery changes from the webhook update
 `sms_reports.delivery_status` and fire `HoomanMirghasemi\Sms\Events\SmsDeliveryStatusUpdated`.
 For many recipients use `Sms::driver('najva')->sendBulk($mobiles, $text, $localIds)` (200 per request).
+
+### FarazSMS
+// Use in your production .env file if you want to use FarazSMS as default sms driver
+
+SMS_DRIVER=farazsms
+
+// Your FarazSMS web-service api key (panel: خدمات و وب‌سرویس > لیست کلیدهای دسترسی)
+
+FARAZSMS_API_KEY=your_api_key
+
+// Your FarazSMS sender line
+
+FARAZSMS_SENDER_NUMBER=90008361
+
+// Optional: english (default) or persian
+
+FARAZSMS_NUMBER_FORMAT=english
+
+Official docs: [https://docs.farazsms.com](https://docs.farazsms.com) and [https://panel.iranpayamak.com/web-service-llms.txt](https://panel.iranpayamak.com/web-service-llms.txt).
+
+Plain text is sent with `POST /ws/v1/sms/simple`. Pattern (verify/OTP) messages use `POST /ws/v1/sms/pattern`
+and a pattern code created in the FarazSMS panel:
+
+```php
+$message = new Message('کد تایید: 12345');
+$message->useTemplateIfSupports('pattern-code', [
+    'code' => '12345',
+]);
+
+Sms::driver('farazsms')->to('09121234567')->message($message)->send();
+```
+
+FarazSMS returns a send-request id; it is stored in `sms_reports.provider_message_id`.
+Set `->localId('your-ref')` to send that value as the `Idempotency-Key` header.
+For many recipients use `Sms::driver('farazsms')->sendBulk($mobiles, $text)`.
 
 ### Kavenegar
 // Use in your production .env file if you want to use Kavenegar as default sms driver
