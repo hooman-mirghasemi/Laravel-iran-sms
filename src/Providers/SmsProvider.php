@@ -4,6 +4,7 @@ namespace HoomanMirghasemi\Sms\Providers;
 
 use HoomanMirghasemi\Sms\Drivers\Avanak;
 use HoomanMirghasemi\Sms\Drivers\FakeSmsSender;
+use HoomanMirghasemi\Sms\Drivers\FarazSMS;
 use HoomanMirghasemi\Sms\Drivers\Ghasedak;
 use HoomanMirghasemi\Sms\Drivers\Kavenegar;
 use HoomanMirghasemi\Sms\Drivers\Magfa;
@@ -69,6 +70,10 @@ class SmsProvider extends ServiceProvider
 
         $this->app->bind(Najva::class, function () {
             return new Najva(config('sms.drivers.najva') ?? []);
+        });
+
+        $this->app->bind(FarazSMS::class, function () {
+            return new FarazSMS(config('sms.drivers.farazsms') ?? []);
         });
 
         if (class_exists(\Kavenegar\KavenegarApi::class)) {

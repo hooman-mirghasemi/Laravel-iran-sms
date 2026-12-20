@@ -3,6 +3,7 @@
 namespace HoomanMirghasemi\Sms;
 
 use HoomanMirghasemi\Sms\Drivers\FakeSmsSender;
+use HoomanMirghasemi\Sms\Drivers\FarazSMS;
 use HoomanMirghasemi\Sms\Drivers\Ghasedak;
 use HoomanMirghasemi\Sms\Drivers\Kavenegar;
 use HoomanMirghasemi\Sms\Drivers\Magfa;
@@ -63,6 +64,14 @@ class SmsManager extends Manager
     protected function createNajvaDriver(): Najva
     {
         return $this->container->make(Najva::class);
+    }
+
+    /**
+     * Create an instance of the FarazSMS sms sender driver.
+     */
+    protected function createFarazsmsDriver(): FarazSMS
+    {
+        return $this->container->make(FarazSMS::class);
     }
 
     /**

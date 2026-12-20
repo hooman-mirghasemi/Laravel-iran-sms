@@ -43,6 +43,7 @@
 - [Avanak](https://www.avanak.ir/) (درایور تماس صوتی)
 - [Ghasedak](https://ghasedak.me/) (پیامک)
 - [Najva](https://najva.com/) (پیامک)
+- [FarazSMS](https://docs.farazsms.com) (پیامک)
 - [Kavenegar](https://kavenegar.com/) (پیامک)
 - [Magfa](https://magfa.com/) (پیامک)
 - [Sms Online](https://smsonline.ir/) (پیامک)
@@ -97,6 +98,18 @@ NAJVA_WEBHOOK_SECRET=long-random-string
 ```
 شناسه پیام نجوا و `localId` (با `->localId('ref')`) در `sms_reports` ذخیره می‌شود؛ بعد از به‌روزرسانی یک بار `php artisan migrate` بزنید.
 برای ارسال گروهی: `Sms::driver('najva')->sendBulk($mobiles, $text, $localIds)` (۲۰۰ شماره در هر درخواست).
+
+### درایور فراز اس‌ام‌اس (FarazSMS)
+```
+SMS_DRIVER=farazsms
+FARAZSMS_API_KEY=your_api_key
+FARAZSMS_SENDER_NUMBER=90008361
+# اختیاری: english یا persian
+FARAZSMS_NUMBER_FORMAT=english
+```
+مستندات رسمی: [https://docs.farazsms.com](https://docs.farazsms.com) و [https://panel.iranpayamak.com/web-service-llms.txt](https://panel.iranpayamak.com/web-service-llms.txt).
+ارسال متن ساده با `POST /ws/v1/sms/simple` و ارسال پترن با `POST /ws/v1/sms/pattern` انجام می‌شود.
+برای ارسال گروهی: `Sms::driver('farazsms')->sendBulk($mobiles, $text)`.
 
 ### درایور قاصدک (Ghasedak)
 ```
